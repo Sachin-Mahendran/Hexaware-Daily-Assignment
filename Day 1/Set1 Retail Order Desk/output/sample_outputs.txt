@@ -1,0 +1,33 @@
+Set1_Retail_Order_Desk
+======================
+
+01.SearchOrders
+Records loaded: 50000
+Linear search index: 24999, time: 616981 ns
+Binary search index: 24999, time: 3332 ns
+Binary search needs sorted data and usually checks fewer records.
+
+02.SortOrders
+First three bubble-sort passes:
+Bubble pass 1: [450, 800, 300, 650, 200, 900, 500, 120]
+Bubble pass 2: [800, 450, 650, 300, 900, 500, 200, 120]
+Bubble pass 3: [800, 650, 450, 900, 500, 300, 200, 120]
+Merge sort descending: [900, 800, 650, 500, 450, 300, 200, 120]
+Built-in sort descending: [900, 800, 650, 500, 450, 300, 200, 120]
+10,000 records time (ns) - Bubble: 165070073, Merge: 3468254, Built-in: 6506239
+
+03.DuplicateOrders
+Duplicate order found: customer C101, amount 500, minute 2026-10-14 10:15
+HashSet checks duplicate keys efficiently.
+
+04.StackQueueDemo
+Own stack undo order: 102
+Own queue dispatch order: 201
+Built-in stack undo order: 102
+Built-in queue dispatch order: 201
+Both versions follow LIFO for stack and FIFO for queue.
+
+05.RefundChange
+Greedy notes for 28: 5
+Greedy coins for 6 with [4,3,1]: 3
+DP minimum coins for 6: 2

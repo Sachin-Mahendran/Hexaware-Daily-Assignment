@@ -1,0 +1,25 @@
+Set3_Hospital_Appointment
+=========================
+
+PatientSearch
+Patient records: 20000, lookups: 1000
+Linear search total time: 13676748 ns
+Binary search total time: 463607 ns
+
+AppointmentSort
+Selection sort: [(urgency 1, arrival 15), (urgency 1, arrival 30), (urgency 2, arrival 10), (urgency 3, arrival 5), (urgency 3, arrival 20)], swaps=2
+Quick sort: [(urgency 1, arrival 15), (urgency 1, arrival 30), (urgency 2, arrival 10), (urgency 3, arrival 5), (urgency 3, arrival 20)], swaps=6
+Lower urgency number is placed first; arrival time breaks ties.
+
+DoubleBooking
+Double booking found: patient P101 at 09:00
+A HashSet checks each patient-slot combination efficiently.
+
+WalkInStructures
+Next walk-in token: 1
+Most recently viewed patient: 102
+
+AppointmentDP
+Maximum appointments using greedy: 3
+Maximum appointments using DP: 3
+Both give the maximum count for this unweighted interval-scheduling example.

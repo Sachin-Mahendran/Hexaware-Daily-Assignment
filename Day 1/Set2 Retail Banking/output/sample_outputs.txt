@@ -1,0 +1,28 @@
+Set2_Retail_Banking
+===================
+
+01.BinarySearchTransactions
+Binary best comparisons: 1
+Binary average comparisons: 15.68946
+Binary worst (not found) comparisons: 17
+Linear best comparisons: 1
+Linear average comparisons: 50000.5
+Linear worst (not found) comparisons: 100000
+
+02.SortStatement
+Insertion sort: [T1 2026-10-14 09:00 amount=500, T2 2026-10-14 09:00 amount=200, T3 2026-10-14 10:00 amount=800]
+Merge sort: [T1 2026-10-14 09:00 amount=500, T2 2026-10-14 09:00 amount=200, T3 2026-10-14 10:00 amount=800]
+Both sorts are stable here: T1 remains before T2 for the same timestamp.
+
+03.DuplicateTransactions
+Duplicate posting: A10|500|StoreX at 2026-10-14T10:00:45
+
+04.ManualReviewStructures
+Own review queue first: 301
+Own adjustment stack last: 20
+Library queue first: 301
+Library stack last: 20
+
+05.MinMaxDivideConquer
+Divide-and-conquer minimum: 80, maximum: 900
+Brute-force minimum: 80, maximum: 900
