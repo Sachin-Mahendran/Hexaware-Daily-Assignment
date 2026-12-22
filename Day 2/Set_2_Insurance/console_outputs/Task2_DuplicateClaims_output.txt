@@ -1,0 +1,8 @@
+Duplicate claim check:
+New claim: POL 100 / 2026-10-01
+New claim: pol100 / 2026-10-01
+New claim: POL 200 / 2026-10-02
+New claim: POL200 / 2026-10-02
+New claim: POL 300 / 2026-10-03
+Empty input test: No claims to check
+Collision handling: HashMap stores colliding keys in the same bucket and checks key equality.

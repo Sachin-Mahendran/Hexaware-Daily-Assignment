@@ -1,0 +1,2 @@
+Daily claims: 80 120 135 150 90 110 125 140 160 170 95 105 115 130
+Longest consecutive run above 100: 5 days (day 6 to day 10)

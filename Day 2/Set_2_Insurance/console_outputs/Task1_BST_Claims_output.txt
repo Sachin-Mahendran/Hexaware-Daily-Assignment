@@ -1,0 +1,6 @@
+Inorder (sorted): 101 102 103 104 105 108 110 115 
+Preorder: 105 102 101 104 103 110 108 115 
+Postorder: 101 103 104 102 108 115 110 105 
+Search claim 108: true
+Search claim 999: false
+Empty tree search: false

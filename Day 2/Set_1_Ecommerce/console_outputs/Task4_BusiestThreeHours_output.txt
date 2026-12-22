@@ -1,0 +1,4 @@
+Hourly requests: 24 values
+Busiest 3-hour window: 18:00 to 21:00
+Total requests in window: 850
+Average requests per minute: 283.3333333333333

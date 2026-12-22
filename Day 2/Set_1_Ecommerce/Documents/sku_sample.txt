@@ -1,0 +1,4 @@
+SKU-101
+SKU-111
+SKU-121
+(Program also generates 100,000 SKUs: SKU-0 to SKU-99999 for the HashMap test.)

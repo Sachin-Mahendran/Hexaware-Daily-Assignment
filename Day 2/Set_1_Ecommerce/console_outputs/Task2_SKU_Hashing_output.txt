@@ -1,0 +1,7 @@
+Custom table lookup SKU-111: true
+Collision demonstration (two keys share one bucket):
+Bucket 5: COL-11 COL-0 
+HashMap contains 100000 SKUs: true
+HashMap build time (ms): 67.295264
+HashMap lookup time for 100000 SKUs (ms): 28.05534
+Average expected lookup: O(1); timing depends on the computer.

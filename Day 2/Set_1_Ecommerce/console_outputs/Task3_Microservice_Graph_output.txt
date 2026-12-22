@@ -1,0 +1,4 @@
+BFS: cart pricing inventory payment notification 
+DFS deployment order: [cart, pricing, inventory, payment, notification]
+Cycle in normal dependencies: false
+Cycle after adding notification -> cart: true

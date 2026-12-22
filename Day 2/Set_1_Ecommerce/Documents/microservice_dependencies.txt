@@ -1,0 +1,5 @@
+cart -> pricing
+pricing -> inventory
+inventory -> payment
+payment -> notification
+Cycle demonstration: notification -> cart (added by program)

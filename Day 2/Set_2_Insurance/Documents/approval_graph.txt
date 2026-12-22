@@ -1,0 +1,5 @@
+Registration -> Assessment
+Assessment -> Surveyor, Settlement
+Surveyor -> Settlement
+Settlement -> (no next stage)
+Cycle demonstration: Settlement -> Registration (added by program)

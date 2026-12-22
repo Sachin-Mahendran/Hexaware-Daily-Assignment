@@ -1,0 +1,3 @@
+Merged claims: [101, 102, 104, 105, 108, 109, 110, 115, 120, 125]
+Empty input test: [102, 105, 109, 110, 125]
+Both empty test: []

@@ -1,0 +1,3 @@
+Shortest path: [Registration, Assessment, Settlement]
+Cycle in approval stages: false
+Cycle after adding Settlement -> Registration: true

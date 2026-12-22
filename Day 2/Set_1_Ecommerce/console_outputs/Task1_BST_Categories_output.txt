@@ -1,0 +1,6 @@
+15 product categories inserted.
+Inorder: Beauty Books Clothing Electronics Furniture Gaming Groceries Home Kitchen Laptops Mobiles Shoes Sports Toys Watches 
+Preorder: Electronics Books Beauty Clothing Home Groceries Furniture Gaming Sports Mobiles Laptops Kitchen Shoes Toys Watches 
+Postorder: Beauty Clothing Books Gaming Furniture Groceries Kitchen Laptops Shoes Mobiles Watches Toys Sports Home Electronics 
+Search 'Laptops': Found
+Search 'Medicine': Not found
