@@ -1,0 +1,14 @@
+Cursor vs Set-Based (Set 1)
+
+Both versions add one follow-up row for every order that has been pending for more than 3 days. With the sample data, both pick orders 1 and 2.
+
+Point               Cursor procedure                        Set-based statement
+How it works        Reads one order at a time               Handles all matching orders together
+Code                Variables, handler, OPEN, FETCH, LOOP   One INSERT ... SELECT
+Speed               Usually slower as rows increase         Usually faster
+Chance of mistakes  Higher (loop may not stop correctly)    Lower
+Good for            Different steps or calls for each row   The same action on many rows
+
+For this task I would use the set-based statement, because every order gets the same kind of row. A cursor makes sense only when each row needs separate handling.
+
+About the NOT FOUND handler: when FETCH has no more rows, MySQL raises NOT FOUND. The handler sets v_done to 1 and the loop ends.

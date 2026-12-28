@@ -1,0 +1,18 @@
+Comparison Note: Cursor vs Set-Based (Set 2)
+
+Both versions change policies 104 and 105 to LAPSED and add one audit row for each.
+
+Point          Cursor                              Set-based
+Working        One policy at a time                All lapsed policies together
+Code           Longer, needs loop and handler      Two short statements
+Speed          Usually slower for many policies    Usually faster
+Counting       Add 1 inside the loop               Use ROW_COUNT() after UPDATE
+Order of work  Update, then log, for each row      Log all rows first, then update
+
+In the set-based version the audit insert comes first. If the update ran first, the status would already be LAPSED and the SELECT would not find the rows.
+
+Conclusion: set-based is better here because every lapsed policy needs the same change. A cursor is useful if each policy needs different processing.
+
+INOUT parameter: the caller sends the current count in, the procedure adds to it and sends it back. That is why the count continues from renewals to lapsed policies.
+
+Assumption: a lapsed premium means the policy is still ACTIVE but the due date is over. No grace period is considered.

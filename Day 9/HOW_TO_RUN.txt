@@ -1,0 +1,10 @@
+How to run (MySQL Workbench, MySQL 8.4)
+
+1. In each set, run the files in this order: views.sql, procedures.sql, cursor.sql
+2. Run all of them in the same connection.
+3. views.sql creates the database and sample data. Run it again to reset.
+4. Error examples are written as comment lines. Remove the -- and run one line at a time,
+   then take a screenshot of the error.
+
+Databases used: fulfilment_db, insurance_db, telecom_db
+(running views.sql deletes and recreates that database)

@@ -1,0 +1,16 @@
+Timing Comparison: Cursor vs INSERT ... SELECT (Set 3)
+
+Test data: 5000 extra prepaid test subscribers. Both methods added 2501 notification rows.
+Each method was run inside one transaction, so the comparison is fair.
+
+Run    Cursor (ms)    INSERT ... SELECT (ms)
+1      94.4           49.6
+2      78.4           37.3
+3      69.7           39.6
+4      72.1           48.1
+
+In these runs the single statement took roughly half to two thirds of the cursor time.
+
+Why: the cursor fetches one row and runs one INSERT for each subscriber, so there are 2501 separate inserts. INSERT ... SELECT does all of them in one statement.
+
+With only 3 or 4 subscribers the difference is too small to notice. These numbers are from one test machine and will change on another computer.
