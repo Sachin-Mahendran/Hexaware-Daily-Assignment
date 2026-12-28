@@ -1,0 +1,21 @@
+DAY 5 – SET 1 – FAILING INSERT EVIDENCE
+
+Run each statement in failing_inserts.sql separately after schema.sql and seed_data.sql.
+
+Test 1 – Duplicate key
+Expected result: INSERT is rejected because SKU101 is already the primary key of an existing product.
+Evidence to record: MySQL reports a duplicate entry / primary key error.
+
+Test 2 – Missing parent
+Expected result: INSERT is rejected because supplier_id 999 is not present in suppliers.
+Evidence to record: MySQL reports a foreign key constraint error.
+
+Test 3 – Negative quantity
+Expected result: INSERT is rejected because quantity is -5 and the CHECK condition requires quantity >= 0.
+Evidence to record: MySQL reports a CHECK constraint violation.
+
+Test 4 – NULL mandatory value
+Expected result: INSERT is rejected because product_name is NOT NULL.
+Evidence to record: MySQL reports that product_name cannot be NULL.
+
+Note: This text file records the expected evidence. Replace or supplement it with your own MySQL Workbench screenshots after running the tests.
