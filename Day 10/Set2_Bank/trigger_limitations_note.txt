@@ -1,0 +1,19 @@
+MySQL Trigger Limitations (Set 2)
+
+Why there is no INSTEAD OF trigger
+An INSTEAD OF trigger runs in place of the original statement. SQL Server and Oracle use it mostly to make complex views updatable. MySQL simply does not support it. MySQL triggers can only be BEFORE or AFTER, and only on normal tables, not on views or temporary tables.
+
+How we cover the need
+- BEFORE trigger: checks the new values first. It can change NEW values, or stop the statement with SIGNAL and a clear message.
+- CHECK constraint: a simple rule on the row. It works for both INSERT and UPDATE. In this assignment it blocks a new savings account with a negative balance, which the BEFORE UPDATE trigger does not cover.
+Together they stop wrong data, but they do not replace the statement with a different action. For that, a stored procedure can be used.
+
+The five-account batch update
+Account 3 would become -500, so the whole UPDATE statement fails. InnoDB also undoes the rows that the same statement had already changed, and their audit rows. So the other four accounts are not changed. The transaction itself stays open: a statement that succeeded earlier in it is still there, until we COMMIT or ROLLBACK.
+
+Other limitations
+- Only row-level triggers (FOR EACH ROW).
+- COMMIT and ROLLBACK are not allowed inside a trigger.
+- A trigger cannot insert, update or delete rows in the same table that fired it.
+- Changes made by foreign key cascade actions do not fire triggers.
+- TRUNCATE TABLE does not fire DELETE triggers.

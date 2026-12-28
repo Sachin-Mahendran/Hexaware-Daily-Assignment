@@ -1,0 +1,9 @@
+How to run (MySQL Workbench, MySQL 8.4)
+
+1. Open the set's triggers.sql and run the whole file (lightning icon).
+2. Open test_evidence.sql and run the statements one by one (Ctrl + Enter).
+3. For statements that must fail, remove the -- at the start, run, and take a screenshot.
+4. To start again, run triggers.sql again.
+
+Databases used: price_db, guard_db, hospital_db
+(running triggers.sql deletes and recreates that database)

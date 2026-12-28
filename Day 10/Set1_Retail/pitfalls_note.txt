@@ -1,0 +1,16 @@
+Pitfalls Note (Set 1)
+
+Row-level triggers
+MySQL triggers run once for every affected row (FOR EACH ROW). If one UPDATE changes 4 products, the trigger runs 4 times and writes 4 audit rows. MySQL does not have statement-level triggers. If an UPDATE matches no rows, the trigger does not run.
+
+Risk 1: Hidden logic
+A developer sees only "UPDATE product_price" in the application. The audit insert and the price check happen inside the database, so an error or an extra row can be confusing. Trigger names should be clear and triggers should be documented.
+
+Risk 2: Cascading effects
+A trigger can change another table, which fires that table's trigger, and so on. One small update can end up doing a lot of work. It becomes slow and hard to debug.
+
+When application code is better
+Sending an email or SMS to the manager after a price change. A trigger should not do this, because it cannot reliably call outside services, and a message already sent cannot be rolled back. The application should send it after the transaction is committed.
+
+About "tamper-evident"
+The two extra triggers stop normal UPDATE and DELETE on price_audit. They do not stop TRUNCATE, DROP TABLE, or a user who removes the triggers. In a real system, normal users should not get those permissions.

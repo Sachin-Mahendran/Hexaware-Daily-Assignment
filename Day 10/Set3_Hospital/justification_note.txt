@@ -1,0 +1,78 @@
+Justification Note (Set 3)
+
+1. Multi-row INSERT on InnoDB
+General ward had 2 free beds and one INSERT tried to admit 3 patients. The trigger runs once for each row. The first two rows pass, the third finds the ward full and raises an error. InnoDB then undoes the whole statement: all 3 rows, the bed count changes and the audit rows. So it is all or nothing.
+With a non-transactional engine such as MyISAM, the rows inserted before the error would stay.
+
+2. When is a CHECK constraint or a stored procedure better?
+
+CHECK constraint: best for a simple rule on values in the same row, for example occupied_beds <= capacity or a valid status. It is short and clearly visible in the table definition. It cannot run a subquery or look at other tables, so it cannot count admissions by itself. In this assignment it is used as a second safety check.
+
+Stored procedure: better when admission has many steps (check ward, admit, create bill, choose another ward) or needs friendly results. The logic is visible and called on purpose. The weakness is that someone can skip it and INSERT directly, unless users are only allowed to run the procedure.
+
+Trigger: better when the rule must apply to every INSERT, whichever application or user sends it. That is why a trigger is used here.
+
+3. Testing the trigger from Java (JDBC)
+
+Steps
+a) Run triggers.sql so that ICU (1 bed) is empty.
+b) Add MySQL Connector/J (mysql-connector-j jar) to the project.
+c) Save the code below as BedCapacityTest.java and change the password.
+d) Run it. The second admission must fail with SQLSTATE 45000 and error code 1644.
+e) The program calls rollback, so no test data is left.
+
+import java.sql.*;
+
+public class BedCapacityTest {
+
+    public static void main(String[] args) {
+        String url = "jdbc:mysql://localhost:3306/hospital_db";
+        String user = "root";
+        String password = "your_password";   // change this
+
+        String sql = "INSERT INTO admissions VALUES (?, ?, ?, 'ADMITTED')";
+
+        try (Connection con = DriverManager.getConnection(url, user, password)) {
+            con.setAutoCommit(false);   // so that the test data can be undone
+
+            try (PreparedStatement ps = con.prepareStatement(sql)) {
+                // ICU (ward 2) has only 1 bed
+                ps.setInt(1, 901);
+                ps.setString(2, "Test One");
+                ps.setInt(3, 2);
+                ps.executeUpdate();
+                System.out.println("First admission: success");
+
+                ps.setInt(1, 902);
+                ps.setString(2, "Test Two");
+                ps.executeUpdate();
+                System.out.println("TEST FAILED: second admission was allowed");
+
+            } catch (SQLException e) {
+                System.out.println("SQLSTATE : " + e.getSQLState());
+                System.out.println("Code     : " + e.getErrorCode());
+                System.out.println("Message  : " + e.getMessage());
+
+                if ("45000".equals(e.getSQLState())) {
+                    System.out.println("TEST PASSED");
+                } else {
+                    System.out.println("TEST FAILED: unexpected error");
+                }
+            } finally {
+                con.rollback();
+            }
+
+        } catch (SQLException e) {
+            System.out.println("Database problem: " + e.getMessage());
+        }
+    }
+}
+
+Expected output
+First admission: success
+SQLSTATE : 45000
+Code     : 1644
+Message  : Ward is full. Admission not allowed
+TEST PASSED
+
+The driver may add a connection number before the message.
