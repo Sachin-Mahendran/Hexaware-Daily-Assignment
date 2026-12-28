@@ -1,0 +1,11 @@
+How to run (MySQL Workbench, MySQL 8.4)
+
+1. Open a .sql file and click the lightning icon to run the whole file.
+2. Run the main file of each set first:
+     Set1_Bank/transfer.sql              then statement_cte.sql
+     Set2_Airline/booking_transaction.sql then ranking_report.sql
+     Set3_Retail/reservation.sql         then rank_report.sql
+3. The two-session parts are written as comments. Open two separate connections
+   from the Workbench home screen and follow the step numbers.
+4. To start again, just run the main file again. It drops and recreates its database
+   (bank_db, airline_db, retail_db).

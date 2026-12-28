@@ -1,0 +1,20 @@
+Note on Observed Locking
+
+What I did
+Session A started a transaction and selected seat 2C of flight AI101 using FOR UPDATE. Before A committed, Session B tried to book the same seat.
+
+What happened
+1. Session A got a lock on the row for seat 2C.
+2. Session B also ran SELECT ... FOR UPDATE on that row. It did not fail, it just waited.
+3. Session A inserted the booking, changed the status to BOOKED and committed. The lock was released.
+4. Session B continued immediately. It read the status as BOOKED and returned "seat 2C is not available".
+
+So only one customer got the seat.
+
+Why this works
+Without FOR UPDATE, both sessions could read AVAILABLE at the same time and both would try to book. FOR UPDATE makes the second session wait and then read the latest value.
+
+Other points
+- Only the selected seat row is locked because we search by the primary key. Other seats can still be booked.
+- If Session A does not commit within 50 seconds (default innodb_lock_wait_timeout), Session B gets error 1205, lock wait timeout.
+- The UNIQUE key on flight_no and seat_no in the bookings table is a second safety check.

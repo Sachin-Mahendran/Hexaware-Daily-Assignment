@@ -1,0 +1,18 @@
+ACID in the Retail Inventory Reservation
+
+Atomicity: all steps happen or none happen.
+Order 102 asked for 5 mice and 100 headphones. Mouse stock was enough, but headphone stock was only 7. The whole order was rolled back, so the mouse stock stayed at 38 and no order row was saved.
+
+Consistency: the data always follows the rules.
+The stock column has CHECK (stock >= 0), and order_lines has foreign keys to orders and products. So stock cannot become negative and an order line cannot point to a missing product.
+
+Isolation: one transaction does not disturb another.
+Suppose two customers order the last headphones at the same time. The first UPDATE locks that product row. The second one waits, then checks the new stock. The same stock cannot be sold twice.
+
+Durability: committed data is not lost.
+Once order 101 is committed, it stays in the database even if the server restarts. InnoDB does this using its redo log.
+
+Where a non-transactional design breaks it
+I created a table with the MyISAM engine, which has no transaction support. Stock was 10. I started a transaction, reduced it by 4 and ran ROLLBACK. The stock remained 6 (MySQL only shows a warning).
+
+In a real shop, if payment failed, those 4 items would stay reserved although nobody bought them. This breaks atomicity. That is why order and stock tables should use InnoDB.

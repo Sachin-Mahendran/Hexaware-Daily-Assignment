@@ -1,0 +1,20 @@
+Isolation Level Note (MySQL InnoDB)
+
+Autocommit
+By default autocommit is 1, so every statement is saved as soon as it runs. In my test I added 1 rupee to account 102 and then typed ROLLBACK, but the money stayed. After setting autocommit to 0, the same ROLLBACK removed the change.
+
+Two-session experiment
+Session A reads the balance of account 102 inside a transaction. Session B then adds 500 and commits. Session A reads the balance again.
+
+Level              A first read    A second read    A after COMMIT
+READ COMMITTED     13001           13501            13501
+REPEATABLE READ    13501           13501            14001
+
+What I understood
+In READ COMMITTED, each SELECT sees the latest committed data. So the same query gave two different answers inside one transaction. This is called a non-repeatable read.
+
+In REPEATABLE READ, which is the InnoDB default, a normal SELECT keeps using the snapshot taken at the first read. Session A saw the new value only after its transaction ended.
+
+READ COMMITTED is useful when we always want the newest data. REPEATABLE READ is better for things like a bank statement, where the numbers should not change while the report is being prepared.
+
+One point to remember: before debiting, a normal SELECT is not enough. The transfer uses SELECT ... FOR UPDATE, which reads the latest value and locks the row.
